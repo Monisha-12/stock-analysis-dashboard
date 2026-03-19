@@ -111,6 +111,11 @@ USE stocks_db;
 <!-- Visualization using streamlit from mysql data -->
 streamlit run dashboard/streamlit_app.py
 
+## 📊 Power BI
+
+Power BI dashboards can be created using the processed CSV outputs.  
+Due to platform limitations on macOS, visualization is demonstrated using Streamlit, which provides interactive dashboards for analysis.
+
 <!-- Create Database -->
 CREATE DATABASE stocks_db;
 USE stocks_db;
