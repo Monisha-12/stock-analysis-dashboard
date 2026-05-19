@@ -2,7 +2,7 @@ import pandas as pd
 import mysql.connector
 
 conn = mysql.connector.connect(
-    host="localhost",
+    host="127.0.0.1",
     user="root",
     password="your_password",
     database="stocks_db"
@@ -23,6 +23,8 @@ CREATE TABLE IF NOT EXISTS stock_summary (
 cursor.execute("TRUNCATE TABLE stock_summary")
 
 df = pd.read_csv("data/results/stock_summary.csv")
+df.columns = df.columns.str.strip().str.lower()
+
 data1 = list(df.itertuples(index=False, name=None))
 
 cursor.executemany("""
@@ -48,8 +50,30 @@ CREATE TABLE IF NOT EXISTS processed_data (
 cursor.execute("TRUNCATE TABLE processed_data")
 
 df2 = pd.read_csv("data/results/processed_data.csv")
+df2.columns = df2.columns.str.strip().str.lower()
+
+df2["daily_return"] = df2.groupby("symbol")["close"].pct_change().fillna(0)
+
+df2["cumulative_return"] = (
+    df2.groupby("symbol")["daily_return"]
+    .transform(lambda x: (1 + x).cumprod() - 1)
+)
+
 df2 = df2.astype(object).where(pd.notnull(df2), None)
-data2 = list(df2.itertuples(index=False, name=None))
+
+data2 = list(df2[
+    [
+        "symbol",
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "daily_return",
+        "cumulative_return"
+    ]
+].itertuples(index=False, name=None))
 
 cursor.executemany("""
     INSERT INTO processed_data

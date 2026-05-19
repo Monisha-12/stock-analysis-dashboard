@@ -123,28 +123,10 @@ USE stocks_db;
 
 ---
 
-## Demo video – exact flow (2–3 mins)
+## Demo video @ LinkedIn
 
-Keep it simple and smooth:
+https://www.linkedin.com/posts/monisha-selvaraj-815b28106_python-dataanalytics-streamlit-ugcPost-7462419265405566976-Tjuo?utm_source=share&utm_medium=member_desktop&rcm=ACoAABrdAJEBIUtakPbBYEjmAkGluM9eyCxSMfY
 
-1. **Intro (10 sec)**  
-   “This is my data-driven stock analysis dashboard.”
-
-2. **Pipeline (20 sec)**  
-   Show folders briefly:  
-   YAML → CSV → Python → MySQL → Streamlit
-
-3. **Dashboard demo (1.5–2 min)**  
-   - Market summary (mention green vs red)
-   - Top gainers / losers  
-   - Volatility chart  
-   - Select a stock → show cumulative return  
-   - Sector chart  
-   - Correlation heatmap  
-   - (Optional) Monthly gainers/losers
-
-4. **Closing (10 sec)**  
-   “This helps analyze stock trends and supports data-driven decisions.”
 
 ---
 
